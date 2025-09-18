@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIZ CRASH - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff2e00;
+            --secondary: #ff8c00;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000, #1a0000, #330000);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 46, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .fire-effect {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(to top, rgba(255, 46, 0, 0.5), transparent);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 5px solid var(--primary);
+            box-shadow: 0 0 30px rgba(255, 46, 0, 0.7);
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 0.5; transform: scale(1); }
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .login-card, .menu-container {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 46, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-card::before, .menu-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 46, 0, 0.7);
+            font-size: 28px;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 3px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 46, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 46, 0, 0.5);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            box-shadow: 0 0 15px rgba(255, 46, 0, 0.7);
+            transform: translateY(-2px);
+        }
+        
+        .tele-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(to right, #0088cc, #00aaff);
+        }
+        
+        .tele-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 136, 204, 0.7);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Menu Styles */
+        .menu-container {
+            max-width: 800px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+        }
+        
+        .victim-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .victim-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 46, 0, 0.3);
+        }
+        
+        .bug-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .bug-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 46, 0, 0.2);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bug-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 46, 0, 0.1), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .bug-btn:hover::before {
+            transform: translateY(0);
+        }
+        
+        .bug-btn:hover {
+            background: rgba(255, 46, 0, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 46, 0, 0.3);
+        }
+        
+        .bug-btn i {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+        
+        .admin-panel {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 46, 0, 0.3);
+        }
+        
+        .admin-panel h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+        
+        .spinner i {
+            font-size: 40px;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .user-info {
+            background: rgba(255, 46, 0, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 46, 0, 0.3);
+        }
+        
+        .user-info p {
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .user-info span {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+        
+        .tele-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .tele-fixed-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #0088cc, #00aaff);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.5);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .tele-fixed-btn:hover {
+            transform: translateY(-3px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.7);
+        }
+        
+        .flames {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to top, rgba(255, 46, 0, 0.5), transparent);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .flame {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(to top, var(--primary), var(--secondary), transparent);
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0.7;
+            filter: blur(5px);
+            animation: flicker 3s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.7; }
+            50% { transform: scaleY(1.2) scaleX(0.8); opacity: 0.5; }
+        }
+        
+        .flame:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .flame:nth-child(2) { left: 30%; animation-delay: 0.5s; }
+        .flame:nth-child(3) { left: 50%; animation-delay: 1s; }
+        .flame:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+        .flame:nth-child(5) { left: 90%; animation-delay: 2s; }
+    </style>
+</head>
+<body>
+    <div class="fire-effect"></div>
+    <div class="flames">
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Login Form -->
+        <div class="logo">
+            <img src="https://files.catbox.moe/7gmj00.jpg" alt="FAIZ CRASH Logo">
+        </div>
+        
+        <div class="login-card" id="loginForm">
+            <h1>FAIZ CRASH</h1>
+            
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+            
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            
+            <button class="btn" onclick="login()">
+                <i class="fas fa-fire"></i> Login
+            </button>
+        </div>
+        
+        <!-- Menu (Initially Hidden) -->
+        <div class="menu-container hidden" id="menuPanel">
+            <div class="header">
+                <div class="logo">
+                    <img src="https://files.catbox.moe/7gmj00.jpg" alt="FAIZ CRASH Logo">
+                </div>
+                <h1>FAIZ CRASH</h1>
+            </div>
+            
+            <div class="user-info">
+                <p>Username: <span id="userName">Admin</span></p>
+                <p>Status: <span id="userStatus">Premium</span></p>
+                <p>Expired: <span id="userExpired">31-12-2024</span></p>
+            </div>
+            
+            <div class="victim-input">
+                <input type="text" id="victimNumber" placeholder="Masukkan nomor korban">
+                <button class="btn" onclick="prepareBug()">
+                    <i class="fas fa-bomb"></i> Siapkan Bug
+                </button>
+            </div>
+            
+            <div class="spinner hidden" id="spinner">
+                <i class="fas fa-spinner"></i>
+            </div>
+            
+            <div class="bug-buttons" id="bugButtons">
+                <button class="bug-btn" onclick="executeBug('crashinvis')">
+                    <i class="fas fa-ghost"></i>
+                    <span>CRASH INVIS</span>
+                </button>
+                
+                <button class="bug-btn" onclick="executeBug('forcehard')">
+                    <i class="fas fa-hammer"></i>
+                    <span>FORCE-HARD</span>
+                </button>
+                
+                <button class="bug-btn" onclick="executeBug('delaymeta')">
+                    <i class="fas fa-clock"></i>
+                    <span>DELAY-META</span>
+                </button>
+                
+                <button class="bug-btn" onclick="executeBug('iosinvis')">
+                    <i class="fab fa-apple"></i>
+                    <span>IOS INVIS</span>
+                </button>
+                
+                <button class="bug-btn" onclick="executeBug('frezhard')">
+                    <i class="fas fa-snowflake"></i>
+                    <span>FREZ-HARD</span>
+                </button>
+            </div>
+            
+            <div class="admin-panel hidden" id="adminPanel">
+                <h2><i class="fas fa-crown"></i> Panel Admin</h2>
+                
+                <div class="input-group">
+                    <label for="expiryDate"><i class="fas fa-calendar-times"></i> Expired Key</label>
+                    <input type="date" id="expiryDate">
+                </div>
+                
+                <div class="input-group">
+                    <label for="newUsername"><i class="fas fa-user-plus"></i> Username Baru</label>
+                    <input type="text" id="newUsername" placeholder="Masukkan username baru">
+                </div>
+                
+                <div class="input-group">
+                    <label for="newPassword"><i class="fas fa-key"></i> Password Baru</label>
+                    <input type="password" id="newPassword" placeholder="Masukkan password baru">
+                </div>
+                
+                <button class="btn" onclick="addUser()">
+                    <i class="fas fa-plus-circle"></i> Tambah User
+                </button>
+            </div>
+            
+            <div class="copyright">
+                ©FAIZ OFFICE - POWERED BY FIRE
+            </div>
+        </div>
+    </div>
+
+    <div class="tele-fixed">
+        <a href="https://t.me/Lxfanel" target="_blank" class="tele-fixed-btn">
+            <i class="fab fa-telegram"></i>
+        </a>
+    </div>
+
+    <script>
+        // Credentials
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "admin1";
+        
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const menuPanel = document.getElementById('menuPanel');
+        const adminPanel = document.getElementById('adminPanel');
+        const spinner = document.getElementById('spinner');
+        const bugButtons = document.getElementById('bugButtons');
+        const userName = document.getElementById('userName');
+        const userStatus = document.getElementById('userStatus');
+        const userExpired = document.getElementById('userExpired');
+        
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                // Show menu and admin panel for admin
+                loginForm.classList.add('hidden');
+                menuPanel.classList.remove('hidden');
+                adminPanel.classList.remove('hidden');
+                userName.textContent = username;
+                userStatus.textContent = "Admin";
+                userStatus.style.color = "#ff8c00";
+                userExpired.textContent = "Tidak Terbatas";
+            } else if (username && password) {
+                // Show menu for regular users
+                loginForm.classList.add('hidden');
+                menuPanel.classList.remove('hidden');
+                userName.textContent = username;
+                userStatus.textContent = "Premium";
+                userStatus.style.color = "#00ff00";
+                
+                // Set random expired date
+                const today = new Date();
+                const expired = new Date();
+                expired.setDate(today.getDate() + Math.floor(Math.random() * 30) + 1);
+                userExpired.textContent = expired.toLocaleDateString('id-ID');
+            } else {
+                alert('Username dan password harus diisi!');
+            }
+        }
+        
+        // Prepare bug function
+        function prepareBug() {
+            const victimNumber = document.getElementById('victimNumber').value;
+            
+            if (!victimNumber) {
+                alert('Masukkan nomor korban terlebih dahulu!');
+                return;
+            }
+            
+            // Show spinner and hide buttons
+            bugButtons.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            
+            // Simulate loading
+            setTimeout(() => {
+                spinner.classList.add('hidden');
+                bugButtons.classList.remove('hidden');
+                alert(`Bug siap dikirim ke ${victimNumber}\nPilih jenis bug yang ingin digunakan!\n\nSABAR KONTOL, PROSES MEMAKAN WAKTU!`);
+            }, 2000);
+        }
+        
+        // Execute bug function
+        function executeBug(bugType) {
+            const victimNumber = document.getElementById('victimNumber').value;
+            
+            if (!victimNumber) {
+                alert('Masukkan nomor korban terlebih dahulu!');
+                return;
+            }
+            
+            // Show processing message
+            alert(`Memproses ${bugType} untuk ${victimNumber}\nFitur ini hanya simulasi UI`);
+            
+            // Simulate bug execution
+            setTimeout(() => {
+                alert(`BUG ${bugType.toUpperCase()} BERHASIL DIKIRIM!\nSABAR KONTOL, PROSES MEMAKAN WAKTU!`);
+            }, 1500);
+        }
+        
+        // Add user function (admin only)
+        function addUser() {
+            const newUsername = document.getElementById('newUsername').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const expiryDate = document.getElementById('expiryDate').value;
+            
+            if (!newUsername || !newPassword || !expiryDate) {
+                alert('Semua field harus diisi!');
+                return;
+            }
+            
+            alert(`User ${newUsername} berhasil ditambahkan!\nExpired: ${new Date(expiryDate).toLocaleDateString('id-ID')}`);
+            
+            // Clear input fields
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('expiryDate').value = '';
+        }
+        
+        // Add flames animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const flames = document.querySelector('.flames');
+            for (let i = 0; i < 10; i++) {
+                const flame = document.createElement('div');
+                flame.classList.add('flame');
+                flame.style.left = `${Math.random() * 100}%`;
+                flame.style.animationDelay = `${Math.random() * 3}s`;
+                flames.appendChild(flame);
+            }
+        });
+    </script>
+</body>
+</html>
